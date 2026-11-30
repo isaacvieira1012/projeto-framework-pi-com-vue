@@ -1,0 +1,36 @@
+# Publicação no Render (https://render.com) — API + front em Vue + PostgreSQL, tudo no plano grátis.
+# No Render: New > Blueprint > escolha este repositório. Veja a seção "Publicar no Render" do README.md.
+services:
+  - type: web
+    name: gestao-indicadores
+    runtime: node
+    plan: free
+    # O Vite é dependência de desenvolvimento: o front precisa de --include=dev para compilar.
+    buildCommand: >-
+      npm --prefix frontend ci --include=dev &&
+      npm --prefix frontend run build &&
+      npm --prefix backend ci --omit=dev
+    # Antes de subir, aplica as migrations (banco novo) e cria as contas de demonstração.
+    # Rodar de novo não apaga nada: com o banco já populado, só garante o admin.
+    startCommand: >-
+      cd backend &&
+      NODE_ENV=development node scripts/popular.js &&
+      node src/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gestao-indicadores-db
+          property: connectionString
+
+databases:
+  - name: gestao-indicadores-db
+    plan: free
+    databaseName: gestao_indicadores
+    user: gestao

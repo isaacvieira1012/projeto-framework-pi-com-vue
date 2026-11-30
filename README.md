@@ -157,6 +157,25 @@ e quebra o login. O banco é montado só pelas migrations de `backend/migrations
 Se você criou antes o "Admin provisorio" (`admin@local`) da época do stub, ele não consegue entrar (não tem
 senha válida) e pode ser ignorado ou inativado.
 
+## Publicar no Render
+
+O GitHub Pages só hospeda arquivos estáticos. Este sistema precisa da API em Node e do PostgreSQL, então ele é
+publicado no [Render](https://render.com), que tem plano grátis para os dois. O arquivo [render.yaml](render.yaml)
+já descreve tudo: o banco, o build do front em Vue e a API.
+
+1. Crie uma conta em https://render.com (dá para entrar com a conta do GitHub).
+2. No painel do Render, clique em **New** > **Blueprint** e escolha este repositório e o branch do projeto.
+3. Confirme em **Apply**. O Render cria o banco `gestao-indicadores-db` e o serviço `gestao-indicadores`.
+4. Espere o deploy terminar (alguns minutos). O link aparece no topo da página do serviço, no formato
+   `https://gestao-indicadores-xxxx.onrender.com`.
+
+Na primeira subida, as migrations são aplicadas e as contas de demonstração são criadas (veja a tabela em
+"Como rodar"; o admin é `admin@gestao.local` / `Admin@2026`). Essas senhas são públicas: servem só para a
+demonstração do projeto.
+
+Limites do plano grátis: o serviço "dorme" depois de 15 minutos sem acesso, e o primeiro acesso depois disso
+demora cerca de um minuto. O banco grátis do Render expira 30 dias depois de criado.
+
 ## Divisão de módulos
 
 | Membro | Módulos (CRUD e regras) | Dashboards |
