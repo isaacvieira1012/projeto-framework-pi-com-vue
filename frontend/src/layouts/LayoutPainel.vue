@@ -83,10 +83,6 @@ async function encerrar() {
           </li>
         </ul>
       </nav>
-
-      <div class="sidebar-footer">
-        <a href="/sair.html" @click.prevent="encerrar"><img src="/images/icons/sair.png" alt=""> Sair</a>
-      </div>
     </aside>
 
     <main class="main-content" :class="{ 'main-content--cinza': route.meta.fundoCinza }">
