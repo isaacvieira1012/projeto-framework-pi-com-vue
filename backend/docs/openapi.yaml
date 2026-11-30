@@ -1,0 +1,2275 @@
+# Swagger da API Gestão e Indicadores, servido em /api/docs.
+# Gerado a partir das rotas do Express (backend/src/routes e src/app.js).
+openapi: 3.0.3
+info:
+  title: Gestão e Indicadores — API
+  version: 0.1.0
+  description: "API do Projeto Integrador Gestão e Indicadores (UniFAP). Autenticação por sessão (cookie). Rotas: /api/<modulo> com GET (lista), GET /:id, POST, PUT /:id e PATCH /:id/status. Veja backend/BACKEND.md."
+servers:
+  - url: /
+security:
+  - sessao: []
+tags:
+  - name: Atendimentos
+  - name: Atividades
+  - name: Auditoria
+  - name: Autenticação
+  - name: Beneficiários
+  - name: Categorias
+  - name: Dashboards
+  - name: Espaços
+  - name: Frequência
+  - name: Histórico
+  - name: Importação de CSV
+  - name: Patrimônio
+  - name: Projetos
+  - name: Refeições
+  - name: Relatórios
+  - name: Sistema
+  - name: Unidades
+  - name: Usuários
+  - name: Visitas
+  - name: Voluntários
+paths:
+  /api/atendimentos:
+    get:
+      tags:
+        - Atendimentos
+      summary: Consulta atendimentos
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+    post:
+      tags:
+        - Atendimentos
+      summary: Cria/executa atendimentos
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/atendimentos/{id}:
+    get:
+      tags:
+        - Atendimentos
+      summary: Consulta atendimentos/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+    put:
+      tags:
+        - Atendimentos
+      summary: Atualiza atendimentos/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/atividades/{id}:
+    get:
+      tags:
+        - Atividades
+      summary: Consulta atividades/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+    put:
+      tags:
+        - Atividades
+      summary: Atualiza atividades/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/auditoria:
+    get:
+      tags:
+        - Auditoria
+      summary: Consulta auditoria
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+  /api/auditoria/{id}:
+    get:
+      tags:
+        - Auditoria
+      summary: Consulta auditoria/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+  /api/auth/sessao:
+    get:
+      tags:
+        - Autenticação
+      summary: Consulta auth/sessao
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+  /api/beneficiarios:
+    get:
+      tags:
+        - Beneficiários
+      summary: Consulta beneficiarios
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+    post:
+      tags:
+        - Beneficiários
+      summary: Cria/executa beneficiarios
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/beneficiarios/dashboard:
+    get:
+      tags:
+        - Beneficiários
+      summary: Consulta beneficiarios/dashboard
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+  /api/beneficiarios/{id}:
+    get:
+      tags:
+        - Beneficiários
+      summary: Consulta beneficiarios/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+    put:
+      tags:
+        - Beneficiários
+      summary: Atualiza beneficiarios/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/beneficiarios/{id}/historico:
+    get:
+      tags:
+        - Beneficiários
+      summary: Consulta beneficiarios/{id}/historico
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+  /api/categorias:
+    get:
+      tags:
+        - Categorias
+      summary: Consulta categorias
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+    post:
+      tags:
+        - Categorias
+      summary: Cria/executa categorias
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin."
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/espacos:
+    get:
+      tags:
+        - Espaços
+      summary: Consulta espacos
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+    post:
+      tags:
+        - Espaços
+      summary: Cria/executa espacos
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/espacos/utilizacoes:
+    get:
+      tags:
+        - Espaços
+      summary: Consulta espacos/utilizacoes
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+  /api/espacos/{id}:
+    get:
+      tags:
+        - Espaços
+      summary: Consulta espacos/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+    put:
+      tags:
+        - Espaços
+      summary: Atualiza espacos/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/frequencia:
+    get:
+      tags:
+        - Frequência
+      summary: Consulta frequencia
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+    post:
+      tags:
+        - Frequência
+      summary: Cria/executa frequencia
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/frequencia/{id}:
+    get:
+      tags:
+        - Frequência
+      summary: Consulta frequencia/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+    put:
+      tags:
+        - Frequência
+      summary: Atualiza frequencia/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/health:
+    get:
+      tags:
+        - Sistema
+      summary: Consulta health
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+  /api/historico/comparativo:
+    get:
+      tags:
+        - Histórico
+      summary: Consulta historico/comparativo
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+  /api/historico/meses:
+    get:
+      tags:
+        - Histórico
+      summary: Consulta historico/meses
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+  /api/importacao:
+    get:
+      tags:
+        - Importação de CSV
+      summary: Consulta importacao
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+  /api/importacao/tabelas:
+    get:
+      tags:
+        - Importação de CSV
+      summary: Consulta importacao/tabelas
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+  /api/importacao/{id}/arquivo:
+    get:
+      tags:
+        - Importação de CSV
+      summary: Consulta importacao/{id}/arquivo
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+  /api/patrimonio:
+    get:
+      tags:
+        - Patrimônio
+      summary: Consulta patrimonio
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+    post:
+      tags:
+        - Patrimônio
+      summary: Cria/executa patrimonio
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/patrimonio/{id}:
+    get:
+      tags:
+        - Patrimônio
+      summary: Consulta patrimonio/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+    put:
+      tags:
+        - Patrimônio
+      summary: Atualiza patrimonio/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/patrimonio/{id}/movimentacoes:
+    get:
+      tags:
+        - Patrimônio
+      summary: Consulta patrimonio/{id}/movimentacoes
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+    post:
+      tags:
+        - Patrimônio
+      summary: Cria/executa patrimonio/{id}/movimentacoes
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/perfis:
+    get:
+      tags:
+        - Usuários
+      summary: Consulta perfis
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+  /api/projetos:
+    get:
+      tags:
+        - Projetos
+      summary: Consulta projetos
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+    post:
+      tags:
+        - Projetos
+      summary: Cria/executa projetos
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/projetos/{id}:
+    get:
+      tags:
+        - Projetos
+      summary: Consulta projetos/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+    put:
+      tags:
+        - Projetos
+      summary: Atualiza projetos/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/projetos/{id}/atividades:
+    get:
+      tags:
+        - Projetos
+      summary: Consulta projetos/{id}/atividades
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+    post:
+      tags:
+        - Projetos
+      summary: Cria/executa projetos/{id}/atividades
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/projetos/{id}/historico:
+    get:
+      tags:
+        - Projetos
+      summary: Consulta projetos/{id}/historico
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+  /api/refeicoes:
+    get:
+      tags:
+        - Refeições
+      summary: Consulta refeicoes
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+    post:
+      tags:
+        - Refeições
+      summary: Cria/executa refeicoes
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/refeicoes/{id}:
+    get:
+      tags:
+        - Refeições
+      summary: Consulta refeicoes/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+    put:
+      tags:
+        - Refeições
+      summary: Atualiza refeicoes/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/relatorios:
+    get:
+      tags:
+        - Relatórios
+      summary: Consulta relatorios
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+    post:
+      tags:
+        - Relatórios
+      summary: Cria/executa relatorios
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/relatorios/tipos:
+    get:
+      tags:
+        - Relatórios
+      summary: Consulta relatorios/tipos
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+  /api/relatorios/{id}:
+    get:
+      tags:
+        - Relatórios
+      summary: Consulta relatorios/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+  /api/relatorios/{id}/arquivo:
+    get:
+      tags:
+        - Relatórios
+      summary: Consulta relatorios/{id}/arquivo
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+  /api/unidades:
+    get:
+      tags:
+        - Unidades
+      summary: Consulta unidades
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+    post:
+      tags:
+        - Unidades
+      summary: Cria/executa unidades
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin."
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/unidades/{id}:
+    get:
+      tags:
+        - Unidades
+      summary: Consulta unidades/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+    put:
+      tags:
+        - Unidades
+      summary: Atualiza unidades/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/usuarios:
+    get:
+      tags:
+        - Usuários
+      summary: Consulta usuarios
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+    post:
+      tags:
+        - Usuários
+      summary: Cria/executa usuarios
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin."
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/usuarios/{id}:
+    get:
+      tags:
+        - Usuários
+      summary: Consulta usuarios/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+    put:
+      tags:
+        - Usuários
+      summary: Atualiza usuarios/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/visitas:
+    get:
+      tags:
+        - Visitas
+      summary: Consulta visitas
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+    post:
+      tags:
+        - Visitas
+      summary: Cria/executa visitas
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/visitas/{id}:
+    get:
+      tags:
+        - Visitas
+      summary: Consulta visitas/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+    put:
+      tags:
+        - Visitas
+      summary: Atualiza visitas/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/voluntarios:
+    get:
+      tags:
+        - Voluntários
+      summary: Consulta voluntarios
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - $ref: "#/components/parameters/pagina"
+        - $ref: "#/components/parameters/por_pagina"
+    post:
+      tags:
+        - Voluntários
+      summary: Cria/executa voluntarios
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/voluntarios/{id}:
+    get:
+      tags:
+        - Voluntários
+      summary: Consulta voluntarios/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+    put:
+      tags:
+        - Voluntários
+      summary: Atualiza voluntarios/{id}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/voluntarios/{id}/participacoes:
+    get:
+      tags:
+        - Voluntários
+      summary: Consulta voluntarios/{id}/participacoes
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+    post:
+      tags:
+        - Voluntários
+      summary: Cria/executa voluntarios/{id}/participacoes
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/atendimentos/{id}/status:
+    patch:
+      tags:
+        - Atendimentos
+      summary: Altera atendimentos/{id}/status
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/atividades/{id}/status:
+    patch:
+      tags:
+        - Atividades
+      summary: Altera atividades/{id}/status
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/beneficiarios/{id}/projetos/{projetoId}:
+    patch:
+      tags:
+        - Beneficiários
+      summary: Altera beneficiarios/{id}/projetos/{projetoId}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: projetoId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/beneficiarios/{id}/status:
+    patch:
+      tags:
+        - Beneficiários
+      summary: Altera beneficiarios/{id}/status
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/espacos/utilizacoes/{utilizacaoId}/status:
+    patch:
+      tags:
+        - Espaços
+      summary: Altera espacos/utilizacoes/{utilizacaoId}/status
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - name: utilizacaoId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/espacos/{id}/status:
+    patch:
+      tags:
+        - Espaços
+      summary: Altera espacos/{id}/status
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/projetos/{id}/status:
+    patch:
+      tags:
+        - Projetos
+      summary: Altera projetos/{id}/status
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/unidades/{id}/status:
+    patch:
+      tags:
+        - Unidades
+      summary: Altera unidades/{id}/status
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/usuarios/{id}/status:
+    patch:
+      tags:
+        - Usuários
+      summary: Altera usuarios/{id}/status
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/visitas/{id}/status:
+    patch:
+      tags:
+        - Visitas
+      summary: Altera visitas/{id}/status
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/voluntarios/{id}/status:
+    patch:
+      tags:
+        - Voluntários
+      summary: Altera voluntarios/{id}/status
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/auth/cadastro:
+    post:
+      tags:
+        - Autenticação
+      summary: Cria/executa auth/cadastro
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+      security: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/auth/login:
+    post:
+      tags:
+        - Autenticação
+      summary: Cria/executa auth/login
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+      security: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/auth/logout:
+    post:
+      tags:
+        - Autenticação
+      summary: Cria/executa auth/logout
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/auth/recuperar-senha:
+    post:
+      tags:
+        - Autenticação
+      summary: Cria/executa auth/recuperar-senha
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+      security: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/auth/redefinir-senha:
+    post:
+      tags:
+        - Autenticação
+      summary: Cria/executa auth/redefinir-senha
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+      security: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/beneficiarios/{id}/projetos:
+    post:
+      tags:
+        - Beneficiários
+      summary: Cria/executa beneficiarios/{id}/projetos
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/espacos/{id}/utilizacoes:
+    post:
+      tags:
+        - Espaços
+      summary: Cria/executa espacos/{id}/utilizacoes
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/importar-csv:
+    post:
+      tags:
+        - Importação de CSV
+      summary: Cria/executa importar-csv
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                arquivo:
+                  type: string
+                  format: binary
+  /api/usuarios/{id}/aprovar:
+    post:
+      tags:
+        - Usuários
+      summary: Cria/executa usuarios/{id}/aprovar
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "201":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/auth/sessao/senha:
+    put:
+      tags:
+        - Autenticação
+      summary: Atualiza auth/sessao/senha
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/auth/sessao/usuario:
+    put:
+      tags:
+        - Autenticação
+      summary: Atualiza auth/sessao/usuario
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/espacos/utilizacoes/{utilizacaoId}:
+    put:
+      tags:
+        - Espaços
+      summary: Atualiza espacos/utilizacoes/{utilizacaoId}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor, Operador."
+      parameters:
+        - name: utilizacaoId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/voluntarios/{id}/participacoes/{participacaoId}:
+    put:
+      tags:
+        - Voluntários
+      summary: Atualiza voluntarios/{id}/participacoes/{participacaoId}
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Erro"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+      description: "Perfis: Admin, Supervisor."
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: participacaoId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/dashboard/{modulo}:
+    get:
+      tags:
+        - Dashboards
+      summary: Dashboard de um módulo
+      description: "Devolve { periodo, atualizado_em, sem_dados, kpis, graficos, tabela }. Sem período, vale o mês corrente. Perfis: Admin, Supervisor, Operador, Visualizador."
+      parameters:
+        - name: modulo
+          in: path
+          required: true
+          schema:
+            type: string
+            enum:
+              - atendimentos
+              - beneficiarios
+              - espacos
+              - frequencia
+              - inicio
+              - institucional
+              - patrimonio
+              - refeicoes
+              - unidades
+              - visitas
+              - voluntarios
+        - name: data_inicio
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: data_fim
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: unidade_id
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "401":
+          $ref: "#/components/responses/Erro"
+        "403":
+          $ref: "#/components/responses/Erro"
+components:
+  securitySchemes:
+    sessao:
+      type: apiKey
+      in: cookie
+      name: connect.sid
+  parameters:
+    pagina:
+      name: pagina
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+    por_pagina:
+      name: por_pagina
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+  responses:
+    Ok:
+      description: Sucesso
+      content:
+        application/json:
+          schema:
+            type: object
+    Erro:
+      description: Erro
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              erro:
+                type: string
